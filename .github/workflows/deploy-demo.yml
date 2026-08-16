@@ -25,7 +25,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build:demo -- --base=/AuroraHeader/
+      - run: pnpm run build:demo --base=/AuroraHeader/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: demo-dist
