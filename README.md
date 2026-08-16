@@ -35,11 +35,7 @@ function Page() {
 
 ## Demo
 
-A live playground for trying out text, heading level, and colors:
-
-```bash
-npm run dev:demo
-```
+Try it here: https://dsh971.github.io/AuroraHeader/
 
 ## Development
 
