@@ -1,0 +1,45 @@
+@keyframes flow {
+    to {background-position: 250% 0;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aurora-header,
+    .aurora-header::before {
+        animation: none;
+    }
+}
+
+.aurora-header,
+.aurora-header::before {
+    background: linear-gradient(
+        100deg, var(--aurora-colors, #9d45b5, #ffa500, #f23232, #4848f9, #9d45b5)
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: flow 5s linear infinite;
+}
+
+.aurora-header {
+    position: relative;
+}
+
+.aurora-header::before {
+    content: attr(data-text) / "";
+    position: absolute; 
+    inset: 0; 
+    z-index: -1;
+    filter: blur(24px);
+}
+
+@supports not (background-clip: text) {
+    .aurora-header {
+        color: black;
+    }
+}
+
+@supports (not (background-clip: text)) and (color: contrast-color(white)) {
+    .aurora-header {
+        color: contrast-color(var(--aurora-bg, white));
+    }
+}
